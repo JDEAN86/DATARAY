@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>DataRayDriver.Example</AssemblyName>
+    <RootNamespace>DataRayDriver.Example</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Must target x64 to match the 64-bit DataRay OCX -->
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DataRayDriver\DataRayDriver.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging"             Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console"     Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

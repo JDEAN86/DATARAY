@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>DataRayDriver</AssemblyName>
+    <RootNamespace>DataRayDriver</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DocumentationFile>bin\$(Configuration)\DataRayDriver.xml</DocumentationFile>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Company>Your Company</Company>
+    <Product>DataRay WinCamD-LCM Driver</Product>
+    <Description>
+      C# wrapper driver for the DataRay WinCamD-LCM beam profile camera
+      via the DataRay OCX ActiveX component. Supports headless automation
+      and optional GUI display.
+    </Description>
+    <Copyright>Copyright © 2026</Copyright>
+    <!-- Embed COM interop so consumers don't need a separate Interop DLL -->
+    <EmbedInteropTypes>true</EmbedInteropTypes>
+  </PropertyGroup>
+
+  <!-- ── Platform configurations ──────────────────────────────────── -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <Optimize>false</Optimize>
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+
+  <!-- ── DataRay OCX COM reference ────────────────────────────────── -->
+  <!--
+    After installing the DataRay software, register the OCX then add the
+    COM reference in Visual Studio:
+      Project > Add COM Reference > DataRayOCX Control Library
+    The two Interop lines below are what VS generates automatically.
+    Adjust the Guid/VersionMajor/VersionMinor if your installed version differs.
+  -->
+  <ItemGroup>
+    <COMReference Include="DATARAYOCXLib">
+      <Guid>{1D6E0F6E-43E5-11D2-8D46-0060975DF7B6}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <WrapperTool>aximp</WrapperTool>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <!-- ── NuGet packages ────────────────────────────────────────────── -->
+  <ItemGroup>
+    <!-- Structured logging abstraction – swap in Serilog/NLog as desired -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- ── Source files (explicit list for clarity) ──────────────────── -->
+  <ItemGroup>
+    <Compile Include="Enums\WinCamDButtonID.cs" />
+    <Compile Include="Enums\WinCamDProfileID.cs" />
+    <Compile Include="Models\BeamMeasurement.cs" />
+    <Compile Include="Models\DataRayDriverConfig.cs" />
+    <Compile Include="Models\DriverEventArgs.cs" />
+    <Compile Include="Core\DataRayWinCamDriver.cs" />
+    <Compile Include="Forms\DataRayHostForm.cs" />
+    <Compile Include="Forms\DataRayHostForm.Designer.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+
+</Project>
